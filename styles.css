@@ -1,0 +1,978 @@
+/* ========================================
+   TechRK IT Solutions - Premium Design System
+   Single CSS file for all pages
+   ======================================== */
+
+/* ========================================
+   CSS Custom Properties (Root Variables)
+   ======================================== */
+:root {
+    /* Brand Colors */
+    --techrk-primary-blue: #008CBA;
+    --techrk-primary-blue-dark: #006d8f;
+    --techrk-primary-blue-light: #20a5c7;
+    --techrk-accent-orange: #F28C28;
+    --techrk-accent-orange-dark: #d67620;
+    --techrk-accent-orange-light: #ff9d3d;
+
+    /* Neutral Colors */
+    --techrk-white: #FFFFFF;
+    --techrk-light-gray: #F5F5F5;
+    --techrk-medium-gray: #E0E0E0;
+    --techrk-dark-gray: #333333;
+    --techrk-darker-gray: #1a1a1a;
+    --techrk-black: #000000;
+
+    /* Gradient Colors */
+    --techrk-gradient-blue: linear-gradient(135deg, #008CBA 0%, #20a5c7 100%);
+    --techrk-gradient-orange: linear-gradient(135deg, #F28C28 0%, #ff9d3d 100%);
+    --techrk-gradient-tech: linear-gradient(135deg, #008CBA 0%, #006d8f 50%, #F28C28 100%);
+    --techrk-gradient-hero: linear-gradient(135deg, rgba(0, 140, 186, 0.95) 0%, rgba(0, 109, 143, 0.9) 50%, rgba(26, 26, 26, 0.95) 100%);
+
+    /* Typography */
+    --techrk-font-primary: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --techrk-font-weight-light: 300;
+    --techrk-font-weight-regular: 400;
+    --techrk-font-weight-medium: 500;
+    --techrk-font-weight-semibold: 600;
+    --techrk-font-weight-bold: 700;
+
+    /* Font Sizes */
+    --techrk-fs-hero: clamp(2.5rem, 5vw, 4rem);
+    --techrk-fs-h1: clamp(2rem, 4vw, 3rem);
+    --techrk-fs-h2: clamp(1.75rem, 3vw, 2.5rem);
+    --techrk-fs-h3: clamp(1.5rem, 2.5vw, 2rem);
+    --techrk-fs-h4: clamp(1.25rem, 2vw, 1.5rem);
+    --techrk-fs-body: clamp(1rem, 1.5vw, 1.125rem);
+    --techrk-fs-small: clamp(0.875rem, 1.25vw, 1rem);
+
+    /* Spacing */
+    --techrk-space-xs: 0.5rem;
+    --techrk-space-sm: 1rem;
+    --techrk-space-md: 1.5rem;
+    --techrk-space-lg: 2rem;
+    --techrk-space-xl: 3rem;
+    --techrk-space-2xl: 4rem;
+    --techrk-space-3xl: 6rem;
+
+    /* Shadows */
+    --techrk-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --techrk-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --techrk-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+    --techrk-shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.2);
+    --techrk-shadow-blue: 0 8px 32px rgba(0, 140, 186, 0.3);
+    --techrk-shadow-orange: 0 8px 32px rgba(242, 140, 40, 0.3);
+
+    /* Border Radius */
+    --techrk-radius-sm: 8px;
+    --techrk-radius-md: 12px;
+    --techrk-radius-lg: 16px;
+    --techrk-radius-xl: 24px;
+    --techrk-radius-full: 9999px;
+
+    /* Transitions */
+    --techrk-transition-fast: 0.2s ease-in-out;
+    --techrk-transition-normal: 0.3s ease-in-out;
+    --techrk-transition-slow: 0.5s ease-in-out;
+
+    /* Z-index layers */
+    --techrk-z-dropdown: 1000;
+    --techrk-z-sticky: 1020;
+    --techrk-z-navbar: 1030;
+    --techrk-z-modal: 1050;
+    --techrk-z-tooltip: 1070;
+}
+
+/* ========================================
+   Modern CSS Reset
+   ======================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--techrk-font-primary);
+    font-size: var(--techrk-fs-body);
+    font-weight: var(--techrk-font-weight-regular);
+    line-height: 1.6;
+    color: var(--techrk-dark-gray);
+    background-color: var(--techrk-white);
+    overflow-x: hidden;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+/* ========================================
+   Typography System
+   ======================================== */
+.techrk-hero-title {
+    font-size: var(--techrk-fs-hero);
+    font-weight: var(--techrk-font-weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.techrk-heading-1 {
+    font-size: var(--techrk-fs-h1);
+    font-weight: var(--techrk-font-weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.techrk-heading-2 {
+    font-size: var(--techrk-fs-h2);
+    font-weight: var(--techrk-font-weight-semibold);
+    line-height: 1.3;
+}
+
+.techrk-heading-3 {
+    font-size: var(--techrk-fs-h3);
+    font-weight: var(--techrk-font-weight-semibold);
+    line-height: 1.3;
+}
+
+.techrk-heading-4 {
+    font-size: var(--techrk-fs-h4);
+    font-weight: var(--techrk-font-weight-medium);
+    line-height: 1.4;
+}
+
+.techrk-body-text {
+    font-size: var(--techrk-fs-body);
+    font-weight: var(--techrk-font-weight-regular);
+    line-height: 1.6;
+}
+
+.techrk-small-text {
+    font-size: var(--techrk-fs-small);
+    font-weight: var(--techrk-font-weight-regular);
+    line-height: 1.5;
+}
+
+/* ========================================
+   Layout & Container System
+   ======================================== */
+.techrk-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--techrk-space-md);
+}
+
+.techrk-container-wide {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--techrk-space-md);
+}
+
+.techrk-section {
+    padding: var(--techrk-space-3xl) 0;
+}
+
+.techrk-section-sm {
+    padding: var(--techrk-space-2xl) 0;
+}
+
+/* ========================================
+   Navigation Header (Sticky)
+   ======================================== */
+.techrk-navbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--techrk-shadow-sm);
+    z-index: var(--techrk-z-navbar);
+    transition: all var(--techrk-transition-normal);
+}
+
+.techrk-navbar.techrk-scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--techrk-shadow-md);
+}
+
+.techrk-navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--techrk-space-sm) var(--techrk-space-md);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.techrk-logo {
+    font-size: var(--techrk-fs-h3);
+    font-weight: var(--techrk-font-weight-bold);
+    background: var(--techrk-gradient-tech);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: transform var(--techrk-transition-fast);
+}
+
+.techrk-logo:hover {
+    transform: scale(1.05);
+}
+
+.techrk-nav-menu {
+    display: flex;
+    gap: var(--techrk-space-lg);
+    align-items: center;
+}
+
+.techrk-nav-link {
+    position: relative;
+    color: var(--techrk-dark-gray);
+    font-weight: var(--techrk-font-weight-medium);
+    padding: var(--techrk-space-xs) 0;
+    transition: color var(--techrk-transition-fast);
+}
+
+.techrk-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--techrk-gradient-blue);
+    transition: width var(--techrk-transition-normal);
+}
+
+.techrk-nav-link:hover {
+    color: var(--techrk-primary-blue);
+}
+
+.techrk-nav-link:hover::after,
+.techrk-nav-link.techrk-active::after {
+    width: 100%;
+}
+
+.techrk-nav-link.techrk-active {
+    color: var(--techrk-primary-blue);
+}
+
+/* Mobile Menu Toggle */
+.techrk-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--techrk-space-xs);
+}
+
+.techrk-menu-toggle-bar {
+    width: 28px;
+    height: 3px;
+    background: var(--techrk-dark-gray);
+    border-radius: var(--techrk-radius-full);
+    transition: all var(--techrk-transition-fast);
+}
+
+/* ========================================
+   Button System
+   ======================================== */
+.techrk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--techrk-space-xs);
+    padding: var(--techrk-space-sm) var(--techrk-space-lg);
+    border: none;
+    border-radius: var(--techrk-radius-md);
+    font-weight: var(--techrk-font-weight-semibold);
+    font-size: var(--techrk-fs-body);
+    cursor: pointer;
+    transition: all var(--techrk-transition-normal);
+    text-align: center;
+}
+
+.techrk-btn-primary {
+    background: var(--techrk-gradient-blue);
+    color: var(--techrk-white);
+    box-shadow: var(--techrk-shadow-blue);
+}
+
+.techrk-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 140, 186, 0.4);
+}
+
+.techrk-btn-secondary {
+    background: var(--techrk-gradient-orange);
+    color: var(--techrk-white);
+    box-shadow: var(--techrk-shadow-orange);
+}
+
+.techrk-btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(242, 140, 40, 0.4);
+}
+
+.techrk-btn-outline {
+    background: transparent;
+    color: var(--techrk-primary-blue);
+    border: 2px solid var(--techrk-primary-blue);
+}
+
+.techrk-btn-outline:hover {
+    background: var(--techrk-primary-blue);
+    color: var(--techrk-white);
+}
+
+.techrk-btn-large {
+    padding: var(--techrk-space-md) var(--techrk-space-xl);
+    font-size: var(--techrk-fs-h4);
+}
+
+/* ========================================
+   Card System (Glassmorphism)
+   ======================================== */
+.techrk-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--techrk-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: var(--techrk-shadow-md);
+    padding: var(--techrk-space-lg);
+    transition: all var(--techrk-transition-normal);
+}
+
+.techrk-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--techrk-shadow-xl);
+}
+
+.techrk-card-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--techrk-radius-md);
+    background: var(--techrk-gradient-blue);
+    color: var(--techrk-white);
+    font-size: 2rem;
+    margin-bottom: var(--techrk-space-md);
+    transition: all var(--techrk-transition-normal);
+}
+
+.techrk-card:hover .techrk-card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.techrk-card-title {
+    font-size: var(--techrk-fs-h4);
+    font-weight: var(--techrk-font-weight-semibold);
+    color: var(--techrk-dark-gray);
+    margin-bottom: var(--techrk-space-sm);
+}
+
+.techrk-card-description {
+    font-size: var(--techrk-fs-body);
+    color: var(--techrk-dark-gray);
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* ========================================
+   Grid System
+   ======================================== */
+.techrk-grid {
+    display: grid;
+    gap: var(--techrk-space-lg);
+}
+
+.techrk-grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.techrk-grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.techrk-grid-4 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* ========================================
+   Hero Section
+   ======================================== */
+.techrk-hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--techrk-space-3xl) var(--techrk-space-md);
+    background: var(--techrk-gradient-hero);
+    color: var(--techrk-white);
+    overflow: hidden;
+}
+
+.techrk-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(0, 140, 186, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(242, 140, 40, 0.3) 0%, transparent 50%);
+    animation: techrk-pulse 15s ease-in-out infinite;
+}
+
+.techrk-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    animation: techrk-fade-up 1s ease-out;
+}
+
+.techrk-hero-title {
+    margin-bottom: var(--techrk-space-md);
+    animation: techrk-fade-up 1s ease-out 0.2s both;
+}
+
+.techrk-hero-subtitle {
+    font-size: var(--techrk-fs-h4);
+    font-weight: var(--techrk-font-weight-regular);
+    margin-bottom: var(--techrk-space-xl);
+    opacity: 0.95;
+    animation: techrk-fade-up 1s ease-out 0.4s both;
+}
+
+.techrk-hero-cta {
+    display: flex;
+    gap: var(--techrk-space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: techrk-fade-up 1s ease-out 0.6s both;
+}
+
+/* ========================================
+   Section Headers
+   ======================================== */
+.techrk-section-header {
+    text-align: center;
+    margin-bottom: var(--techrk-space-2xl);
+}
+
+.techrk-section-title {
+    font-size: var(--techrk-fs-h2);
+    font-weight: var(--techrk-font-weight-bold);
+    color: var(--techrk-dark-gray);
+    margin-bottom: var(--techrk-space-sm);
+    position: relative;
+    display: inline-block;
+}
+
+.techrk-section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--techrk-gradient-blue);
+    border-radius: var(--techrk-radius-full);
+}
+
+.techrk-section-subtitle {
+    font-size: var(--techrk-fs-body);
+    color: var(--techrk-dark-gray);
+    opacity: 0.8;
+    max-width: 700px;
+    margin: var(--techrk-space-md) auto 0;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.techrk-footer {
+    background: var(--techrk-darker-gray);
+    color: var(--techrk-light-gray);
+    padding: var(--techrk-space-2xl) 0 var(--techrk-space-md);
+}
+
+.techrk-footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--techrk-space-xl);
+    margin-bottom: var(--techrk-space-xl);
+}
+
+.techrk-footer-section h3 {
+    font-size: var(--techrk-fs-h4);
+    margin-bottom: var(--techrk-space-md);
+    background: var(--techrk-gradient-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.techrk-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--techrk-space-sm);
+}
+
+.techrk-footer-link {
+    color: var(--techrk-light-gray);
+    transition: color var(--techrk-transition-fast);
+    display: flex;
+    align-items: center;
+    gap: var(--techrk-space-xs);
+}
+
+.techrk-footer-link:hover {
+    color: var(--techrk-accent-orange);
+}
+
+.techrk-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--techrk-space-md);
+    text-align: center;
+    font-size: var(--techrk-fs-small);
+    opacity: 0.8;
+}
+
+/* ========================================
+   Form System
+   ======================================== */
+.techrk-form {
+    background: var(--techrk-white);
+    padding: var(--techrk-space-xl);
+    border-radius: var(--techrk-radius-lg);
+    box-shadow: var(--techrk-shadow-lg);
+}
+
+.techrk-form-group {
+    margin-bottom: var(--techrk-space-md);
+}
+
+.techrk-form-label {
+    display: block;
+    margin-bottom: var(--techrk-space-xs);
+    font-weight: var(--techrk-font-weight-medium);
+    color: var(--techrk-dark-gray);
+}
+
+.techrk-form-input,
+.techrk-form-textarea {
+    width: 100%;
+    padding: var(--techrk-space-sm) var(--techrk-space-md);
+    border: 2px solid var(--techrk-medium-gray);
+    border-radius: var(--techrk-radius-sm);
+    font-size: var(--techrk-fs-body);
+    transition: all var(--techrk-transition-fast);
+    background: var(--techrk-white);
+}
+
+.techrk-form-input:focus,
+.techrk-form-textarea:focus {
+    outline: none;
+    border-color: var(--techrk-primary-blue);
+    box-shadow: 0 0 0 3px rgba(0, 140, 186, 0.1);
+}
+
+.techrk-form-textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* ========================================
+   Statistics/Metrics
+   ======================================== */
+.techrk-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--techrk-space-lg);
+    text-align: center;
+}
+
+.techrk-stat-item {
+    padding: var(--techrk-space-lg);
+}
+
+.techrk-stat-number {
+    font-size: var(--techrk-fs-hero);
+    font-weight: var(--techrk-font-weight-bold);
+    background: var(--techrk-gradient-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--techrk-space-xs);
+}
+
+.techrk-stat-label {
+    font-size: var(--techrk-fs-body);
+    color: var(--techrk-dark-gray);
+    opacity: 0.8;
+}
+
+/* ========================================
+   Timeline Component
+   ======================================== */
+.techrk-timeline {
+    position: relative;
+    padding: var(--techrk-space-lg) 0;
+}
+
+.techrk-timeline::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--techrk-gradient-blue);
+}
+
+.techrk-timeline-item {
+    position: relative;
+    padding-left: 80px;
+    margin-bottom: var(--techrk-space-xl);
+}
+
+.techrk-timeline-marker {
+    position: absolute;
+    left: 18px;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--techrk-gradient-blue);
+    border-radius: 50%;
+    border: 4px solid var(--techrk-white);
+    box-shadow: var(--techrk-shadow-md);
+}
+
+.techrk-timeline-year {
+    font-size: var(--techrk-fs-h4);
+    font-weight: var(--techrk-font-weight-bold);
+    color: var(--techrk-primary-blue);
+    margin-bottom: var(--techrk-space-xs);
+}
+
+.techrk-timeline-content {
+    background: var(--techrk-light-gray);
+    padding: var(--techrk-space-md);
+    border-radius: var(--techrk-radius-md);
+}
+
+/* ========================================
+   Contact Info Cards
+   ======================================== */
+.techrk-contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--techrk-space-lg);
+    margin-bottom: var(--techrk-space-2xl);
+}
+
+.techrk-contact-card {
+    background: var(--techrk-gradient-blue);
+    color: var(--techrk-white);
+    padding: var(--techrk-space-lg);
+    border-radius: var(--techrk-radius-lg);
+    text-align: center;
+    transition: transform var(--techrk-transition-normal);
+}
+
+.techrk-contact-card:hover {
+    transform: translateY(-5px);
+}
+
+.techrk-contact-icon {
+    font-size: 3rem;
+    margin-bottom: var(--techrk-space-md);
+}
+
+.techrk-contact-title {
+    font-size: var(--techrk-fs-h4);
+    font-weight: var(--techrk-font-weight-semibold);
+    margin-bottom: var(--techrk-space-xs);
+}
+
+.techrk-contact-detail {
+    font-size: var(--techrk-fs-body);
+    opacity: 0.95;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.techrk-text-center {
+    text-align: center;
+}
+
+.techrk-text-gradient {
+    background: var(--techrk-gradient-tech);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.techrk-bg-light {
+    background-color: var(--techrk-light-gray);
+}
+
+.techrk-bg-white {
+    background-color: var(--techrk-white);
+}
+
+.techrk-mt-sm {
+    margin-top: var(--techrk-space-sm);
+}
+
+.techrk-mt-md {
+    margin-top: var(--techrk-space-md);
+}
+
+.techrk-mt-lg {
+    margin-top: var(--techrk-space-lg);
+}
+
+.techrk-mt-xl {
+    margin-top: var(--techrk-space-xl);
+}
+
+.techrk-mb-sm {
+    margin-bottom: var(--techrk-space-sm);
+}
+
+.techrk-mb-md {
+    margin-bottom: var(--techrk-space-md);
+}
+
+.techrk-mb-lg {
+    margin-bottom: var(--techrk-space-lg);
+}
+
+.techrk-mb-xl {
+    margin-bottom: var(--techrk-space-xl);
+}
+
+.techrk-fade-in {
+    animation: techrk-fade-in 1s ease-out;
+}
+
+.techrk-fade-up {
+    animation: techrk-fade-up 1s ease-out;
+}
+
+/* ========================================
+   Animation Keyframes
+   ======================================== */
+@keyframes techrk-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes techrk-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes techrk-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes techrk-slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes techrk-slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scroll Animation Classes */
+.techrk-scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.techrk-scroll-reveal.techrk-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   Responsive Design - Mobile
+   ======================================== */
+@media (max-width: 768px) {
+    .techrk-nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: var(--techrk-space-xl) var(--techrk-space-md);
+        gap: var(--techrk-space-md);
+        transition: left var(--techrk-transition-normal);
+        box-shadow: var(--techrk-shadow-lg);
+    }
+
+    .techrk-nav-menu.techrk-active {
+        left: 0;
+    }
+
+    .techrk-menu-toggle {
+        display: flex;
+    }
+
+    .techrk-menu-toggle.techrk-active .techrk-menu-toggle-bar:nth-child(1) {
+        transform: rotate(45deg) translate(7px, 7px);
+    }
+
+    .techrk-menu-toggle.techrk-active .techrk-menu-toggle-bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .techrk-menu-toggle.techrk-active .techrk-menu-toggle-bar:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    .techrk-hero {
+        min-height: 70vh;
+        padding: var(--techrk-space-2xl) var(--techrk-space-md);
+    }
+
+    .techrk-hero-cta {
+        flex-direction: column;
+    }
+
+    .techrk-timeline::before {
+        left: 10px;
+    }
+
+    .techrk-timeline-item {
+        padding-left: 50px;
+    }
+
+    .techrk-timeline-marker {
+        left: 0;
+    }
+}
+
+/* ========================================
+   Responsive Design - Tablet
+   ======================================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .techrk-container {
+        padding: 0 var(--techrk-space-lg);
+    }
+
+    .techrk-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus visible for keyboard navigation */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--techrk-primary-blue);
+    outline-offset: 2px;
+}

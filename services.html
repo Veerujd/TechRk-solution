@@ -1,888 +1,382 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Services - TechRK Software Solutions</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #0066FF;
-            --secondary-color: #00C4B4;
-            --highlight-color: #FFD700;
-            --bg-dark: #0B1120;
-            --bg-light: #F8FAFF;
-            --card-bg: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --text-color: #E2E8F0;
-            --font-primary: 'Poppins', sans-serif;
-            --font-secondary: 'Inter', sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-secondary);
-            background-color: var(--bg-dark);
-            color: var(--text-color);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-        }
-
-        /* Header Styles */
-        .techrk-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            transition: all 0.3s ease;
-            padding: 1rem 0;
-        }
-
-        .techrk-header.scrolled {
-            background-color: rgba(11, 17, 32, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-            padding: 0.5rem 0;
-        }
-
-        .techrk-navbar-brand {
-            font-family: var(--font-primary);
-            font-weight: 700;
-            font-size: 1.8rem;
-            color: var(--text-color) !important;
-            display: flex;
-            align-items: center;
-        }
-
-        .techrk-navbar-brand span {
-            color: var(--primary-color);
-        }
-
-        .techrk-navbar-nav .nav-link {
-            color: var(--text-color) !important;
-            font-weight: 500;
-            margin: 0 0.5rem;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .techrk-navbar-nav .nav-link:hover,
-        .techrk-navbar-nav .nav-link.active {
-            color: var(--highlight-color) !important;
-        }
-
-        .techrk-navbar-nav .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 0;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-            transition: width 0.3s ease;
-            box-shadow: 0 0 10px var(--primary-color);
-        }
-
-        .techrk-navbar-nav .nav-link:hover::after,
-        .techrk-navbar-nav .nav-link.active::after {
-            width: 100%;
-        }
-
-        /* Improved Navbar Toggle - Hidden on desktop by default */
-        .techrk-navbar-toggler {
-            border: none;
-            color: var(--text-color);
-            width: 30px;
-            height: 20px;
-            position: relative;
-            padding: 0;
-            background: transparent;
-            display: none; /* Hidden by default */
-        }
-
-        .techrk-navbar-toggler:focus {
-            box-shadow: none;
-        }
-
-        .techrk-navbar-toggler span {
-            display: block;
-            position: absolute;
-            height: 3px;
-            width: 100%;
-            background: var(--text-color);
-            border-radius: 3px;
-            opacity: 1;
-            left: 0;
-            transform: rotate(0deg);
-            transition: .25s ease-in-out;
-        }
-
-        .techrk-navbar-toggler span:nth-child(1) {
-            top: 0px;
-        }
-
-        .techrk-navbar-toggler span:nth-child(2) {
-            top: 8px;
-        }
-
-        .techrk-navbar-toggler span:nth-child(3) {
-            top: 16px;
-        }
-
-        .techrk-navbar-toggler[aria-expanded="true"] span:nth-child(1) {
-            top: 8px;
-            transform: rotate(135deg);
-        }
-
-        .techrk-navbar-toggler[aria-expanded="true"] span:nth-child(2) {
-            opacity: 0;
-            left: -30px;
-        }
-
-        .techrk-navbar-toggler[aria-expanded="true"] span:nth-child(3) {
-            top: 8px;
-            transform: rotate(-135deg);
-        }
-
-        /* Hero Section - Services */
-        .techrk-services-hero {
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            padding-top: 100px;
-            background: linear-gradient(135deg, rgba(0, 102, 255, 0.3), rgba(0, 196, 180, 0.3));
-        }
-
-        .techrk-services-hero-content {
-            text-align: center;
-            z-index: 1;
-            padding: 4rem 1rem;
-        }
-
-        .techrk-services-hero-title {
-            font-family: var(--font-primary);
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .techrk-services-hero-subtitle {
-            font-size: 1.3rem;
-            max-width: 600px;
-            margin: 0 auto;
-            opacity: 0.9;
-        }
-
-        /* Floating 3D Icons */
-        .techrk-floating-icons {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.7;
-        }
-
-        .techrk-floating-icon {
-            position: absolute;
-            font-size: 4rem;
-            color: rgba(255, 255, 255, 0.2);
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .techrk-floating-icon:nth-child(1) {
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .techrk-floating-icon:nth-child(2) {
-            top: 60%;
-            left: 80%;
-            animation-delay: 2s;
-        }
-
-        .techrk-floating-icon:nth-child(3) {
-            top: 30%;
-            left: 85%;
-            animation-delay: 4s;
-        }
-
-        .techrk-floating-icon:nth-child(4) {
-            top: 70%;
-            left: 15%;
-            animation-delay: 1s;
-        }
-
-        .techrk-floating-icon:nth-child(5) {
-            top: 10%;
-            left: 70%;
-            animation-delay: 3s;
-        }
-
-        .techrk-floating-icon:nth-child(6) {
-            top: 80%;
-            left: 60%;
-            animation-delay: 5s;
-        }
-
-        /* Section Styles */
-        .techrk-section {
-            padding: 6rem 0;
-        }
-
-        .techrk-section-title {
-            font-family: var(--font-primary);
-            font-size: 2.5rem;
-            font-weight: 600;
-            margin-bottom: 3rem;
-            text-align: center;
-            color: var(--text-color);
-        }
-
-        .techrk-section-subtitle {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 4rem;
-            font-size: 1.1rem;
-            opacity: 0.8;
-            line-height: 1.6;
-        }
-
-        /* Services Section */
-        .techrk-services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .techrk-service-card {
-            background: var(--card-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 3rem 2.5rem;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .techrk-service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 196, 180, 0.1));
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .techrk-service-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 15px 30px rgba(0, 102, 255, 0.3);
-            border-color: var(--primary-color);
-        }
-
-        .techrk-service-card:hover::before {
-            opacity: 1;
-        }
-
-        .techrk-service-icon {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            transition: all 0.4s ease;
-        }
-
-        .techrk-service-card:hover .techrk-service-icon {
-            transform: scale(1.2);
-            filter: drop-shadow(0 0 10px var(--primary-color));
-        }
-
-        .techrk-service-title {
-            font-family: var(--font-primary);
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-        }
-
-        /* Process Timeline Section */
-        .techrk-process-section {
-            background: rgba(0, 0, 0, 0.05);
-        }
-
-        .techrk-process-timeline {
-            display: flex;
-            justify-content: space-between;
-            position: relative;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .techrk-process-timeline::before {
-            content: '';
-            position: absolute;
-            top: 60px;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-            z-index: 1;
-        }
-
-        .techrk-process-step {
-            text-align: center;
-            position: relative;
-            z-index: 2;
-            flex: 1;
-            padding: 0 1rem;
-        }
-
-        .techrk-process-icon {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--card-bg);
-            border: 2px solid var(--glass-border);
-            border-radius: 50%;
-            font-size: 2.5rem;
-            color: var(--highlight-color);
-            transition: all 0.4s ease;
-            position: relative;
-            z-index: 3;
-        }
-
-        .techrk-process-step:hover .techrk-process-icon {
-            transform: scale(1.1);
-            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
-            border-color: var(--highlight-color);
-        }
-
-        .techrk-process-title {
-            font-family: var(--font-primary);
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .techrk-process-desc {
-            font-size: 0.9rem;
-            opacity: 0.8;
-        }
-
-        /* CTA Section */
-        .techrk-cta-section {
-            background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(0, 196, 180, 0.2));
-            border-radius: 30px;
-            padding: 5rem 2rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .techrk-cta-title {
-            font-family: var(--font-primary);
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-        }
-
-        .techrk-cta-subtitle {
-            font-size: 1.2rem;
-            margin-bottom: 2.5rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .techrk-btn-neon {
-            background: transparent;
-            border: 2px solid var(--primary-color);
-            color: var(--text-color);
-            padding: 0.8rem 2.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .techrk-btn-neon::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .techrk-btn-neon:hover {
-            color: white;
-            box-shadow: 0 0 15px var(--primary-color);
-        }
-
-        .techrk-btn-neon:hover::before {
-            opacity: 1;
-        }
-
-        /* Footer Styles */
-        .techrk-footer {
-            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 196, 180, 0.1));
-            backdrop-filter: blur(10px);
-            border-top: 1px solid var(--glass-border);
-            padding: 3rem 0 1rem;
-            margin-top: auto;
-        }
-
-        .techrk-footer-section h4 {
-            font-family: var(--font-primary);
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            color: var(--highlight-color);
-        }
-
-        .techrk-footer-section p, .techrk-footer-section a {
-            color: var(--text-color);
-            margin-bottom: 0.8rem;
-            display: block;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .techrk-footer-section a:hover {
-            color: var(--highlight-color);
-        }
-
-        .techrk-social-icons {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .techrk-social-icons a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: var(--card-bg);
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
-
-        .techrk-social-icons a:hover {
-            background-color: var(--primary-color);
-            transform: translateY(-3px);
-        }
-
-        .techrk-footer-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--primary-color), var(--secondary-color), transparent);
-            margin: 2rem 0 1.5rem;
-            box-shadow: 0 0 10px rgba(0, 102, 255, 0.5);
-        }
-
-        .techrk-copyright {
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--text-color);
-            opacity: 0.8;
-        }
-
-        /* Animations */
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(10px, 10px) rotate(5deg); }
-            50% { transform: translate(0, 20px) rotate(0deg); }
-            75% { transform: translate(-10px, 10px) rotate(-5deg); }
-        }
-
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Fade-in animations for sections */
-        .techrk-fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
-        }
-
-        .techrk-fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Responsive Styles */
-        @media (max-width: 991.98px) {
-            .techrk-navbar-toggler {
-                display: block; /* Show toggle on mobile/tablet */
-            }
-
-            .techrk-navbar-collapse {
-                background-color: rgba(11, 17, 32, 0.95);
-                backdrop-filter: blur(10px);
-                padding: 1rem;
-                border-radius: 10px;
-                margin-top: 1rem;
-                border: 1px solid var(--glass-border);
-            }
-
-            .techrk-services-hero-title {
-                font-size: 2.5rem;
-            }
-
-            .techrk-process-timeline {
-                flex-direction: column;
-                align-items: center;
-                gap: 3rem;
-            }
-
-            .techrk-process-timeline::before {
-                display: none;
-            }
-        }
-
-        @media (max-width: 767.98px) {
-            .techrk-services-hero-title {
-                font-size: 2rem;
-            }
-
-            .techrk-section-title {
-                font-size: 2rem;
-            }
-
-            .techrk-cta-title {
-                font-size: 1.8rem;
-            }
-
-            .techrk-services-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <meta name="description"
+        content="TechRK IT Solutions offers comprehensive IT services including Software Development, Cloud Solutions, Cybersecurity, Networking, IT Consulting, and more.">
+    <meta name="keywords"
+        content="IT Services, Software Development, Cloud Computing, Cybersecurity, Networking Solutions, Web Development, IT Consulting Davanagere">
+    <meta name="author" content="TechRK IT Solutions">
+
+    <title>Our Services - TechRK IT Solutions</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-    <!-- Header -->
-    <header class="techrk-header" id="techrkMainHeader">
-        <nav class="navbar navbar-expand-lg">
-            <div class="container">
-                <a class="techrk-navbar-brand" href="#">
-                    <i class="fas fa-code me-2"></i>Tech<span>RK</span>
-                </a>
-                <!-- Toggle button - hidden on desktop, visible on mobile -->
-                <button class="techrk-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#techrkNavbarNav" aria-controls="techrkNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <div class="collapse navbar-collapse" id="techrkNavbarNav">
-                    <ul class="navbar-nav ms-auto techrk-navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.html">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="about.html">About</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="services.html">Services</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="portfolio.html">Portfolio</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="careers.html">Careers</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="contact.html">Contact</a>
-                        </li>
+
+    <!-- Navigation Header -->
+    <nav class="techrk-navbar" id="techrk-main-navbar">
+        <div class="techrk-navbar-container">
+            <a href="index.html" class="techrk-logo">
+                <span
+                    style="background: linear-gradient(135deg, #008CBA 0%, #20a5c7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Tech</span><span
+                    style="background: linear-gradient(135deg, #F28C28 0%, #ff9d3d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">RK</span>
+            </a>
+
+            <ul class="techrk-nav-menu" id="techrk-nav-menu">
+                <li><a href="index.html" class="techrk-nav-link">Home</a></li>
+                <li><a href="about.html" class="techrk-nav-link">About Us</a></li>
+                <li><a href="services.html" class="techrk-nav-link techrk-active">Services</a></li>
+                <li><a href="portfolio.html" class="techrk-nav-link">Portfolio</a></li>
+                <li><a href="contact.html" class="techrk-nav-link">Contact</a></li>
+            </ul>
+
+            <button class="techrk-menu-toggle" id="techrk-menu-toggle" aria-label="Toggle navigation menu">
+                <span class="techrk-menu-toggle-bar"></span>
+                <span class="techrk-menu-toggle-bar"></span>
+                <span class="techrk-menu-toggle-bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="techrk-section techrk-bg-light">
+        <div class="techrk-container techrk-text-center">
+            <h1 class="techrk-heading-1 techrk-text-gradient techrk-mb-md techrk-fade-in">Our Services</h1>
+            <p class="techrk-body-text techrk-fade-in" style="max-width: 800px; margin: 0 auto; opacity: 0.8;">
+                Comprehensive IT solutions designed to transform your business and drive sustainable growth in the
+                digital age.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="techrk-section techrk-bg-white">
+        <div class="techrk-container">
+            <div class="techrk-grid techrk-grid-4 techrk-scroll-reveal">
+
+                <!-- Service 1: Software Development -->
+                <div class="techrk-card">
+                    <div class="techrk-card-icon">💻</div>
+                    <h3 class="techrk-card-title">Software Development</h3>
+                    <p class="techrk-card-description techrk-mb-md">
+                        Custom software solutions tailored to your business needs. From enterprise applications to
+                        mobile apps, we build scalable, secure, and user-friendly software that drives efficiency.
+                    </p>
+                    <ul
+                        style="font-size: var(--techrk-fs-small); line-height: 1.8; opacity: 0.8; padding-left: var(--techrk-space-md);">
+                        <li>Custom Application Development</li>
+                        <li>Enterprise Software Solutions</li>
+                        <li>Legacy System Modernization</li>
+                        <li>API Development & Integration</li>
                     </ul>
                 </div>
-            </div>
-        </nav>
-    </header>
 
-    <!-- Main Content -->
-    <main>
-        <!-- Hero Section -->
-        <section class="techrk-services-hero">
-            <div class="techrk-floating-icons">
-                <div class="techrk-floating-icon"><i class="fab fa-html5"></i></div>
-                <div class="techrk-floating-icon"><i class="fas fa-cloud"></i></div>
-                <div class="techrk-floating-icon"><i class="fas fa-brain"></i></div>
-                <div class="techrk-floating-icon"><i class="fas fa-mobile-alt"></i></div>
-                <div class="techrk-floating-icon"><i class="fas fa-database"></i></div>
-                <div class="techrk-floating-icon"><i class="fas fa-code"></i></div>
+                <!-- Service 2: Cloud & Infrastructure -->
+                <div class="techrk-card">
+                    <div class="techrk-card-icon">☁️</div>
+                    <h3 class="techrk-card-title">Cloud & Infrastructure</h3>
+                    <p class="techrk-card-description techrk-mb-md">
+                        Migrate to the cloud with confidence. We provide end-to-end cloud solutions including migration,
+                        management, and optimization for AWS, Azure, and Google Cloud platforms.
+                    </p>
+                    <ul
+                        style="font-size: var(--techrk-fs-small); line-height: 1.8; opacity: 0.8; padding-left: var(--techrk-space-md);">
+                        <li>Cloud Migration Services</li>
+                        <li>Infrastructure Management</li>
+                        <li>Cloud Architecture Design</li>
+                        <li>DevOps & Automation</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3: Cybersecurity -->
+                <div class="techrk-card">
+                    <div class="techrk-card-icon">🔒</div>
+                    <h3 class="techrk-card-title">Cybersecurity</h3>
+                    <p class="techrk-card-description techrk-mb-md">
+                        Protect your business from evolving cyber threats. Our comprehensive security solutions include
+                        vulnerability assessments, threat detection, and incident response.
+                    </p>
+                    <ul
+                        style="font-size: var(--techrk-fs-small); line-height: 1.8; opacity: 0.8; padding-left: var(--techrk-space-md);">
+                        <li>Security Audits & Assessments</li>
+                        <li>Penetration Testing</li>
+                        <li>Security Monitoring & SOC</li>
+                        <li>Compliance Management</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4: Networking Solutions -->
+                <div class="techrk-card">
+                    <div class="techrk-card-icon">🌐</div>
+                    <h3 class="techrk-card-title">Networking Solutions</h3>
+                    <p class="techrk-card-description techrk-mb-md">
+                        Build robust, scalable network infrastructure. We design and implement enterprise-grade
+                        networking solutions for seamless connectivity and optimal performance.
+                    </p>
+                    <ul
+                        style="font-size: var(--techrk-fs-small); line-height: 1.8; opacity: 0.8; padding-left: var(--techrk-space-md);">
+                        <li>Network Design & Architecture</li>
+                        <li>LAN/WAN Implementation</li>
+                        <li>Network Security Solutions</li>
+                        <li>Performance Optimization</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5: IT Consulting -->
+                <div class="techrk-card">
+                    <div class="techrk-card-icon">📊</div>
+                    <h3 class="techrk-card-title">IT Consulting</h3>
+                    <p class="techrk-card-description techrk-mb-md">
+                        Strategic IT consulting to align technology with business goals. Our experts help you make
+                        informed decisions about technology investments and digital transformation.
+                    </p>
+                    <ul
+                        style="font-size: var(--techrk-fs-small); line-height: 1.8; opacity: 0.8; padding-left: var(--techrk-space-md);">
+                        <li>IT Strategy & Planning</li>
+                        <li>Digital Transformation</li>
+                        <li>Technology Assessment</li>
+                        <li>Project Management</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6: Web & App Development -->
+                <div class="techrk-card">
+                    <div class="techrk-card-icon">📱</div>
+                    <h3 class="techrk-card-title">Web & App Development</h3>
+                    <p class="techrk-card-description techrk-mb-md">
+                        Create stunning digital experiences. We build responsive websites and mobile applications that
+                        engage users and deliver exceptional performance across all devices.
+                    </p>
+                    <ul
+                        style="font-size: var(--techrk-fs-small); line-height: 1.8; opacity: 0.8; padding-left: var(--techrk-space-md);">
+                        <li>Responsive Web Design</li>
+                        <li>E-commerce Solutions</li>
+                        <li>Mobile App Development</li>
+                        <li>Progressive Web Apps</li>
+                    </ul>
+                </div>
+
+                <!-- Service 7: Digital Transformation -->
+                <div class="techrk-card">
+                    <div class="techrk-card-icon">⚡</div>
+                    <h3 class="techrk-card-title">Digital Transformation</h3>
+                    <p class="techrk-card-description techrk-mb-md">
+                        Transform your business for the digital age. We help organizations reimagine processes, enhance
+                        customer experiences, and unlock new opportunities through technology.
+                    </p>
+                    <ul
+                        style="font-size: var(--techrk-fs-small); line-height: 1.8; opacity: 0.8; padding-left: var(--techrk-space-md);">
+                        <li>Process Automation</li>
+                        <li>Digital Strategy Development</li>
+                        <li>Change Management</li>
+                        <li>Innovation Consulting</li>
+                    </ul>
+                </div>
+
+                <!-- Service 8: 24/7 Support & Maintenance -->
+                <div class="techrk-card">
+                    <div class="techrk-card-icon">🛠️</div>
+                    <h3 class="techrk-card-title">24/7 Support & Maintenance</h3>
+                    <p class="techrk-card-description techrk-mb-md">
+                        Round-the-clock support to keep your systems running smoothly. Our dedicated team provides
+                        proactive monitoring, maintenance, and rapid issue resolution.
+                    </p>
+                    <ul
+                        style="font-size: var(--techrk-fs-small); line-height: 1.8; opacity: 0.8; padding-left: var(--techrk-space-md);">
+                        <li>24/7 Helpdesk Support</li>
+                        <li>System Monitoring</li>
+                        <li>Preventive Maintenance</li>
+                        <li>Incident Management</li>
+                    </ul>
+                </div>
+
             </div>
-            <div class="container">
-                <div class="techrk-services-hero-content">
-                    <h1 class="techrk-services-hero-title">Our Services</h1>
-                    <p class="techrk-services-hero-subtitle">Delivering digital excellence through innovation.</p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="techrk-section techrk-bg-light">
+        <div class="techrk-container">
+            <div class="techrk-section-header">
+                <h2 class="techrk-section-title">Why Choose TechRK?</h2>
+                <p class="techrk-section-subtitle">
+                    What sets us apart in the IT services industry
+                </p>
+            </div>
+
+            <div class="techrk-grid techrk-grid-3 techrk-scroll-reveal">
+                <div class="techrk-card">
+                    <div class="techrk-card-icon" style="background: var(--techrk-gradient-blue);">🏆</div>
+                    <h3 class="techrk-card-title">Proven Expertise</h3>
+                    <p class="techrk-card-description">
+                        Over 10 years of experience delivering successful IT projects across diverse industries. Our
+                        team brings deep technical knowledge and industry best practices.
+                    </p>
+                </div>
+
+                <div class="techrk-card">
+                    <div class="techrk-card-icon" style="background: var(--techrk-gradient-orange);">⚙️</div>
+                    <h3 class="techrk-card-title">Customized Solutions</h3>
+                    <p class="techrk-card-description">
+                        No two businesses are alike. We take time to understand your unique challenges and craft
+                        solutions that fit your specific needs and objectives.
+                    </p>
+                </div>
+
+                <div class="techrk-card">
+                    <div class="techrk-card-icon" style="background: var(--techrk-gradient-tech);">🤝</div>
+                    <h3 class="techrk-card-title">Client-Focused Approach</h3>
+                    <p class="techrk-card-description">
+                        Your success is our priority. We build long-term partnerships based on trust, transparency, and
+                        a commitment to exceeding expectations.
+                    </p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Services Section -->
-        <section class="techrk-section">
-            <div class="container">
-                <h2 class="techrk-section-title">What We Offer</h2>
-                <p class="techrk-section-subtitle">Comprehensive technology solutions designed to transform your business and drive growth</p>
-                
-                <div class="techrk-services-grid">
-                    <div class="techrk-service-card techrk-fade-in">
-                        <div>
-                            <div class="techrk-service-icon">
-                                <i class="fas fa-laptop-code"></i>
-                            </div>
-                            <h3 class="techrk-service-title">Web Development</h3>
-                            <p>Custom web applications built with modern frameworks and technologies to deliver exceptional user experiences. From responsive websites to complex web platforms.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="techrk-service-card techrk-fade-in">
-                        <div>
-                            <div class="techrk-service-icon">
-                                <i class="fas fa-mobile-alt"></i>
-                            </div>
-                            <h3 class="techrk-service-title">App Development</h3>
-                            <p>Native and cross-platform mobile applications for iOS and Android that engage users and drive business growth. We create intuitive, high-performance mobile solutions.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="techrk-service-card techrk-fade-in">
-                        <div>
-                            <div class="techrk-service-icon">
-                                <i class="fas fa-brain"></i>
-                            </div>
-                            <h3 class="techrk-service-title">Artificial Intelligence</h3>
-                            <p>Intelligent automation, machine learning, and data analytics solutions to transform your business operations. Leverage AI to gain competitive advantage.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="techrk-service-card techrk-fade-in">
-                        <div>
-                            <div class="techrk-service-icon">
-                                <i class="fas fa-cloud"></i>
-                            </div>
-                            <h3 class="techrk-service-title">Cloud Solutions</h3>
-                            <p>Scalable cloud infrastructure and services to optimize performance, security, and operational efficiency. Migrate, deploy, and manage with confidence.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="techrk-service-card techrk-fade-in">
-                        <div>
-                            <div class="techrk-service-icon">
-                                <i class="fas fa-cogs"></i>
-                            </div>
-                            <h3 class="techrk-service-title">Software Consulting</h3>
-                            <p>Expert guidance on technology strategy, architecture, and implementation. We help you make informed decisions and maximize your technology investments.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="techrk-service-card techrk-fade-in">
-                        <div>
-                            <div class="techrk-service-icon">
-                                <i class="fas fa-shield-alt"></i>
-                            </div>
-                            <h3 class="techrk-service-title">Cybersecurity</h3>
-                            <p>Comprehensive security solutions to protect your digital assets and ensure compliance. From vulnerability assessment to incident response.</p>
-                        </div>
-                    </div>
-                </div>
+    <!-- Call to Action -->
+    <section class="techrk-section techrk-bg-white">
+        <div class="techrk-container techrk-text-center">
+            <h2 class="techrk-heading-2 techrk-mb-md">Ready to Start Your Project?</h2>
+            <p class="techrk-body-text techrk-mb-lg"
+                style="max-width: 700px; margin-left: auto; margin-right: auto; opacity: 0.8;">
+                Let's discuss how our services can help you achieve your business goals. Contact us today for a free
+                consultation.
+            </p>
+            <div style="display: flex; gap: var(--techrk-space-md); justify-content: center; flex-wrap: wrap;">
+                <a href="contact.html" class="techrk-btn techrk-btn-primary techrk-btn-large">Get a Free Quote</a>
+                <a href="portfolio.html" class="techrk-btn techrk-btn-outline techrk-btn-large">View Our Work</a>
             </div>
-        </section>
-
-        <!-- Process Timeline Section -->
-        <section class="techrk-section techrk-process-section">
-            <div class="container">
-                <h2 class="techrk-section-title">Our Development Process</h2>
-                <p class="techrk-section-subtitle">A streamlined approach to delivering exceptional results</p>
-                
-                <div class="techrk-process-timeline">
-                    <div class="techrk-process-step techrk-fade-in">
-                        <div class="techrk-process-icon">
-                            <i class="fas fa-search"></i>
-                        </div>
-                        <h3 class="techrk-process-title">Discover</h3>
-                        <p class="techrk-process-desc">We analyze your requirements, goals, and challenges to create a comprehensive project plan.</p>
-                    </div>
-                    
-                    <div class="techrk-process-step techrk-fade-in">
-                        <div class="techrk-process-icon">
-                            <i class="fas fa-pencil-alt"></i>
-                        </div>
-                        <h3 class="techrk-process-title">Design</h3>
-                        <p class="techrk-process-desc">Our designers create intuitive interfaces and user experiences that align with your brand.</p>
-                    </div>
-                    
-                    <div class="techrk-process-step techrk-fade-in">
-                        <div class="techrk-process-icon">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <h3 class="techrk-process-title">Develop</h3>
-                        <p class="techrk-process-desc">Our developers build robust, scalable solutions using the latest technologies and best practices.</p>
-                    </div>
-                    
-                    <div class="techrk-process-step techrk-fade-in">
-                        <div class="techrk-process-icon">
-                            <i class="fas fa-rocket"></i>
-                        </div>
-                        <h3 class="techrk-process-title">Deliver</h3>
-                        <p class="techrk-process-desc">We deploy your solution and provide ongoing support to ensure long-term success.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Section -->
-        <section class="techrk-section">
-            <div class="container">
-                <div class="techrk-cta-section techrk-fade-in">
-                    <h2 class="techrk-cta-title">Ready to Start Your Project?</h2>
-                    <p class="techrk-cta-subtitle">Let's discuss how our services can transform your business and drive growth through innovative technology solutions.</p>
-                    <button class="btn techrk-btn-neon btn-lg">Contact Us</button>
-                </div>
-            </div>
-        </section>
-    </main>
+        </div>
+    </section>
 
     <!-- Footer -->
     <footer class="techrk-footer">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="techrk-footer-section">
-                        <h4>About TechRK</h4>
-                        <p>TechRK Software Solutions is a leading technology company specializing in innovative software development, digital transformation, and IT consulting services.</p>
-                        <p>We help businesses leverage technology to achieve their goals and stay ahead in the digital age.</p>
+        <div class="techrk-container">
+            <div class="techrk-footer-content">
+                <!-- Company Info -->
+                <div class="techrk-footer-section">
+                    <h3>TechRK IT Solutions</h3>
+                    <p style="margin-bottom: var(--techrk-space-md); line-height: 1.6;">
+                        Empowering Digital Transformation with Smart IT Solutions.
+                    </p>
+                    <p style="font-size: var(--techrk-fs-small); opacity: 0.8;">
+                        Leading IT consulting and services company in Davanagere, India.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="techrk-footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="techrk-footer-links">
+                        <a href="index.html" class="techrk-footer-link">Home</a>
+                        <a href="about.html" class="techrk-footer-link">About Us</a>
+                        <a href="services.html" class="techrk-footer-link">Services</a>
+                        <a href="portfolio.html" class="techrk-footer-link">Portfolio</a>
+                        <a href="contact.html" class="techrk-footer-link">Contact</a>
                     </div>
                 </div>
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <div class="techrk-footer-section">
-                        <h4>Quick Links</h4>
-                        <a href="index.html">Home</a>
-                        <a href="about.html">About Us</a>
-                        <a href="services.html">Services</a>
-                        <a href="portfolio.html">Portfolio</a>
-                        <a href="careers.html">Careers</a>
-                        <a href="contact.html">Contact</a>
+
+                <!-- Services -->
+                <div class="techrk-footer-section">
+                    <h3>Our Services</h3>
+                    <div class="techrk-footer-links">
+                        <a href="services.html" class="techrk-footer-link">Software Development</a>
+                        <a href="services.html" class="techrk-footer-link">Cloud Solutions</a>
+                        <a href="services.html" class="techrk-footer-link">Cybersecurity</a>
+                        <a href="services.html" class="techrk-footer-link">IT Consulting</a>
+                        <a href="services.html" class="techrk-footer-link">Web Development</a>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="techrk-footer-section">
-                        <h4>Contact Info</h4>
-                        <p><i class="fas fa-map-marker-alt me-2"></i> 123 Tech Street, Innovation City</p>
-                        <p><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</p>
-                        <p><i class="fas fa-envelope me-2"></i> info@techrk.com</p>
-                        
-                        <div class="techrk-social-icons">
-                            <a href="#"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#"><i class="fab fa-twitter"></i></a>
-                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="#"><i class="fab fa-instagram"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="techrk-footer-section">
-                        <h4>Our Location</h4>
-                        <p>Visit our headquarters or connect with us online</p>
-                        <div class="techrk-map-container">
-                            <div class="techrk-map-placeholder">
-                                <i class="fas fa-map-marked-alt"></i>
-                                <p>Interactive Map</p>
-                            </div>
-                        </div>
+
+                <!-- Contact Info -->
+                <div class="techrk-footer-section">
+                    <h3>Contact Us</h3>
+                    <div class="techrk-footer-links">
+                        <a href="tel:+919019348345" class="techrk-footer-link">📞 +91 90193 48345</a>
+                        <a href="tel:+919019338345" class="techrk-footer-link">📞 +91 90193 38345</a>
+                        <a href="mailto:techrk.it@gmail.com" class="techrk-footer-link">✉️ techrk.it@gmail.com</a>
+                        <a href="https://www.techrk.com" class="techrk-footer-link" target="_blank">🌐
+                            www.techrk.com</a>
                     </div>
                 </div>
             </div>
-            
-            <div class="techrk-footer-divider"></div>
-            
-            <div class="techrk-copyright">
-                <p>© 2025 TechRK Software Solutions. All Rights Reserved.</p>
+
+            <!-- Address -->
+            <div
+                style="text-align: center; padding: var(--techrk-space-lg) 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: var(--techrk-space-lg);">
+                <p style="font-size: var(--techrk-fs-small); opacity: 0.9;">
+                    📍 #3300, 12th Main Road, MCC "B" Block, Opp Bapuji High School, Davanagere – 577004, Karnataka,
+                    India
+                </p>
+            </div>
+
+            <!-- Copyright -->
+            <div class="techrk-footer-bottom">
+                <p>&copy; 2025 TechRK IT Solutions. All rights reserved. | CEO: Mr. Ranjith</p>
             </div>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript for Interactivity -->
     <script>
-        // Header scroll effect
-        window.addEventListener('scroll', function() {
-            const header = document.getElementById('techrkMainHeader');
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('techrk-menu-toggle');
+        const navMenu = document.getElementById('techrk-nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('techrk-active');
+            navMenu.classList.toggle('techrk-active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.techrk-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('techrk-active');
+                navMenu.classList.remove('techrk-active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('techrk-main-navbar');
+        window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
-                header.classList.add('scrolled');
+                navbar.classList.add('techrk-scrolled');
             } else {
-                header.classList.remove('scrolled');
+                navbar.classList.remove('techrk-scrolled');
             }
         });
 
-        // Active link highlighting
-        document.addEventListener('DOMContentLoaded', function() {
-            const navLinks = document.querySelectorAll('.techrk-navbar-nav .nav-link');
-            
-            navLinks.forEach(link => {
-                if (link.getAttribute('href') === 'services.html') {
-                    link.classList.add('active');
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('techrk-revealed');
                 }
             });
+        }, observerOptions);
 
-            // Scroll animations
-            const fadeElements = document.querySelectorAll('.techrk-fade-in');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            });
-
-            fadeElements.forEach(element => {
-                observer.observe(element);
-            });
+        document.querySelectorAll('.techrk-scroll-reveal').forEach(el => {
+            observer.observe(el);
         });
     </script>
 </body>
+
 </html>
